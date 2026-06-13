@@ -20,6 +20,10 @@
 
 html { scroll-behavior: smooth; }
 
+.scroll-target {
+  scroll-margin-top: calc(var(--header-h) + 0.5rem);
+}
+
 body {
   font-family: "Source Sans 3", system-ui, sans-serif;
   color: var(--text);
@@ -180,7 +184,7 @@ h1, h2, h3 {
   inset: 0;
   background:
     linear-gradient(135deg, rgba(26,77,74,0.82) 0%, rgba(26,77,74,0.55) 100%),
-    url("https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=1600&q=80") center/cover no-repeat;
+    url("../img/bf5ca.png") center/cover no-repeat;
 }
 
 .hero-inner {
@@ -506,6 +510,79 @@ h1, h2, h3 {
   margin: 0;
 }
 
+.gastro-item--photo {
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+  overflow: hidden;
+}
+
+.gastro-item--photo img {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+}
+
+.gastro-item--photo p {
+  padding: 0.75rem 1rem;
+}
+
+/* Guide downloads */
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.guide-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.25rem;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s, transform 0.2s;
+  color: var(--text);
+}
+
+.guide-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  color: var(--primary);
+}
+
+.guide-icon { font-size: 1.5rem; }
+
+.guide-card h3 {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--primary);
+}
+
+.guide-meta {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.guide-note {
+  text-align: center;
+  margin-top: 1.25rem;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 600px) {
+  .guide-grid { grid-template-columns: 1fr; }
+}
+
 /* Hotels */
 
 .hotel-card {
@@ -615,6 +692,15 @@ h1, h2, h3 {
   margin: 0;
 }
 
+.info-card p + p {
+  margin-top: 0.55rem;
+}
+
+.info-card a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
 .temp-row {
   display: flex;
   justify-content: center;
@@ -650,6 +736,105 @@ h1, h2, h3 {
 
 .icon-list .li-icon { font-size: 1.2rem; flex-shrink: 0; }
 
+.visa-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+/* Travel tables */
+
+.travel-intro {
+  max-width: 720px;
+  margin: 0 auto 1rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.data-table th {
+  background: var(--cream);
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.data-table tbody tr:last-child td { border-bottom: none; }
+.data-table tbody tr:hover { background: rgba(26, 77, 74, 0.03); }
+
+.data-table--compact th,
+.data-table--compact td { padding: 0.55rem 0.85rem; }
+
+.table-wrap--scroll {
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.data-table a { color: var(--primary); }
+
+/* Sources */
+
+.sources-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.source-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.source-card h3 {
+  font-size: 1.05rem;
+  margin-bottom: 1rem;
+}
+
+.source-links {
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.source-links a {
+  display: block;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.92rem;
+}
+
+.source-links li:last-child a { border-bottom: none; }
+
+@media (max-width: 768px) {
+  .sources-grid { grid-template-columns: 1fr; }
+}
+
 /* Footer */
 
 .site-footer {
@@ -663,6 +848,7 @@ h1, h2, h3 {
 .site-footer a { color: rgba(255,255,255,0.9); }
 .site-footer a:hover { color: white; }
 .site-footer p { margin-bottom: 0.35rem; }
+.footer-credits { font-size: 0.78rem; opacity: 0.85; margin-top: 0.75rem !important; }
 
 /* ── Responsive ── */
 
